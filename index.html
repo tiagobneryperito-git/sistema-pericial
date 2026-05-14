@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Pericial – Tiago Bernardes Nery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+:root {
+  --navy:#0d1b2a; --navy2:#1a2e45; --gold:#c9a84c; --gold2:#e8c97a;
+  --cream:#f5f0e8; --paper:#faf8f4; --ink:#1e1e1e; --mid:#5a5a5a;
+  --rule:#d4ccc0; --red:#8b2e2e; --green:#2e6b3e; --sec:#f0ece4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+/* HEADER */
+header{background:var(--navy);padding:24px 40px;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 18px,rgba(201,168,76,.04) 18px,rgba(201,168,76,.04) 19px);}
+.hi{position:relative;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.hb{display:flex;align-items:center;gap:14px;}
+.hico{width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ht h1{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--cream);}
+.ht h1 span{color:var(--gold);}
+.ht p{font-size:10px;color:rgba(245,240,232,.5);letter-spacing:.08em;text-transform:uppercase;margin-top:2px;}
+.hbadge{font-family:'Source Code Pro',monospace;font-size:10px;color:var(--gold);border:1px solid rgba(201,168,76,.4);padding:3px 8px;border-radius:2px;}
+.gold-rule{height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2) 50%,transparent);}
+
+/* TABS */
+.tabs{background:var(--navy2);display:flex;overflow-x:auto;}
+.tab{flex-shrink:0;padding:13px 16px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,240,232,.5);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(201,168,76,.08);}
+.tab:hover:not(.active){color:rgba(245,240,232,.8);}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px;}
+.panel{display:none;}.panel.active{display:block;}
+
+/* SECTION */
+.sec{margin-bottom:24px;}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:7px;border-bottom:1.5px solid var(--rule);}
+.sn{font-family:'Source Code Pro',monospace;font-size:10px;font-weight:600;color:var(--gold);background:var(--navy);padding:2px 7px;border-radius:2px;}
+.st{font-family:'Libre Baskerville',serif;font-size:13px;color:var(--navy);font-weight:700;}
+
+/* GRID */
+.g{display:grid;gap:11px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:1fr 1fr 1fr;}
+.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.s2{grid-column:span 2;}.s3{grid-column:span 3;}.s4{grid-column:span 4;}
+
+/* FIELD */
+.f{display:flex;flex-direction:column;gap:4px;}
+.f label{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mid);}
+.f label .req{color:var(--red);}
+.f input,.f select,.f textarea{font-family:'Barlow',sans-serif;font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:7px 9px;outline:none;transition:border-color .15s,box-shadow .15s;}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.12);}
+.f textarea{resize:vertical;min-height:72px;line-height:1.5;}
+
+/* AGENTE CARD */
+#agentes-wrap{display:flex;flex-direction:column;gap:14px;}
+.agcard{background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:4px;padding:16px;animation:fi .2s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:none;}}
+.aghdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.aglbl{font-family:'Libre Baskerville',serif;font-size:12px;font-weight:700;color:var(--navy);}
+.aglbl span{color:var(--gold);}
+
+/* RADIO */
+.rg{display:flex;flex-wrap:wrap;gap:10px;padding:5px 0;}
+.rg label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--ink);cursor:pointer;text-transform:none;letter-spacing:0;}
+.rg input[type=radio]{accent-color:var(--gold);width:13px;height:13px;}
+
+/* BUTTONS */
+.btn{font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:none;border-radius:3px;padding:9px 16px;cursor:pointer;transition:all .15s;}
+.btn-add{background:var(--navy);color:var(--gold2);border:1px solid var(--navy);}
+.btn-add:hover{background:var(--navy2);}
+.btn-p{background:var(--gold);color:var(--navy);}
+.btn-p:hover{background:var(--gold2);}
+.btn-s{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+.btn-s:hover{background:var(--sec);}
+.btn-rm{background:none;border:1px solid var(--rule);color:var(--red);font-size:10px;padding:3px 8px;border-radius:2px;cursor:pointer;font-family:'Barlow',sans-serif;transition:background .15s;}
+.btn-rm:hover{background:#fdf0f0;border-color:var(--red);}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+
+/* STATUS */
+.sb{padding:11px 14px;border-radius:3px;font-size:12px;margin-top:14px;display:none;}
+.sb.info{background:#e8f4fd;border:1px solid #b3d9f5;color:#1a5276;}
+.sb.ok{background:#e9f7ef;border:1px solid #a9dfbf;color:var(--green);}
+.sb.err{background:#fdf2f2;border:1px solid #f5c6c6;color:var(--red);}
+
+/* SPINNER */
+.sw{display:none;align-items:center;gap:10px;padding:14px 0;color:var(--mid);font-size:12px;}
+.sp{width:16px;height:16px;border:2px solid var(--rule);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* OUTPUT */
+.outbox{display:none;margin-top:20px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
+.outh{background:var(--navy);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;}
+.outh span{font-family:'Libre Baskerville',serif;color:var(--cream);font-size:13px;}
+.outh-btns{display:flex;gap:7px;}
+.bsm{font-family:'Barlow',sans-serif;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:2px;cursor:pointer;transition:background .15s;}
+.bsm:hover{background:rgba(201,168,76,.15);}
+.bsm.bl{border-color:#5dade2;color:#5dade2;}
+.bsm.bl:hover{background:rgba(93,173,226,.15);}
+.outbody{padding:18px;font-size:12.5px;line-height:1.8;color:var(--ink);white-space:pre-wrap;max-height:550px;overflow-y:auto;}
+
+/* DROP ZONE */
+.dz{border:2px dashed var(--rule);border-radius:4px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;background:var(--paper);}
+.dz:hover,.dz.drag{border-color:var(--gold);background:rgba(201,168,76,.05);}
+.dz p{color:var(--mid);font-size:12px;margin-top:7px;}
+.dz .dzico{font-size:28px;}
+.fi-box{display:none;background:#e9f7ef;border:1px solid #a9dfbf;border-radius:3px;padding:9px 12px;font-size:12px;color:var(--green);margin-top:8px;}
+
+/* STEPS */
+.steps{display:flex;gap:0;margin-bottom:24px;}
+.step{flex:1;text-align:center;position:relative;}
+.step::after{content:'';position:absolute;top:14px;left:50%;width:100%;height:2px;background:var(--rule);z-index:0;}
+.step:last-child::after{display:none;}
+.sdot{width:28px;height:28px;border-radius:50%;border:2px solid var(--rule);background:var(--paper);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:11px;font-weight:600;color:var(--mid);position:relative;z-index:1;transition:all .3s;}
+.step.done .sdot{border-color:var(--green);background:var(--green);color:#fff;}
+.step.active .sdot{border-color:var(--gold);background:var(--gold);color:var(--navy);}
+.slbl{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);}
+.step.active .slbl{color:var(--gold);}
+.step.done .slbl{color:var(--green);}
+
+/* HIST */
+.hempty{text-align:center;padding:40px 20px;color:var(--mid);}
+.hcard{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:14px;transition:border-color .15s;cursor:pointer;}
+.hcard:hover{border-color:var(--gold);}
+.hinfo h3{font-family:'Libre Baskerville',serif;font-size:13px;color:var(--navy);}
+.hinfo p{font-size:11px;color:var(--mid);margin-top:2px;}
+.htag{font-size:9px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
+.htag.i{background:#fdf2e9;color:#d35400;}
+.htag.p{background:#fdf2f2;color:var(--red);}
+.htag.s{background:#e9f7ef;color:var(--green);}
+.htag.e{background:#eaf2ff;color:#1a5276;}
+.htag.a{background:#f5eef8;color:#7d3c98;}
+.hacts{display:flex;gap:7px;align-items:center;flex-shrink:0;}
+
+/* AGENDA */
+.pericias-wrap{display:flex;flex-direction:column;gap:14px;}
+.pcard{background:var(--paper);border:1px solid var(--rule);border-left:3px solid #7d3c98;border-radius:4px;padding:16px;}
+.pcard-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.pcard-lbl{font-family:'Libre Baskerville',serif;font-size:12px;font-weight:700;color:var(--navy);}
+
+/* ROTA */
+.rota-box{background:#f5eef8;border:1px solid #d7bde2;border-radius:4px;padding:16px;margin-top:14px;}
+.rota-box h3{font-family:'Libre Baskerville',serif;font-size:13px;color:#7d3c98;margin-bottom:10px;}
+.rota-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #e8daef;}
+.rota-item:last-child{border-bottom:none;}
+.rota-num{width:24px;height:24px;border-radius:50%;background:#7d3c98;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rota-info{flex:1;font-size:12px;}
+.rota-info strong{color:var(--navy);}
+.rota-hora{font-family:'Source Code Pro',monospace;font-size:11px;color:#7d3c98;font-weight:600;}
+
+/* ESCLAREC */
+.ecard{background:var(--paper);border:1px solid var(--rule);border-left:3px solid #1a5276;border-radius:4px;padding:16px;margin-bottom:12px;}
+
+/* CONFIG */
+.cfg-info{background:var(--sec);border-left:3px solid var(--gold);padding:12px 14px;border-radius:2px;font-size:12px;color:var(--mid);line-height:1.6;margin-bottom:18px;}
+
+@media(max-width:640px){
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+  .s2,.s3,.s4{grid-column:span 1;}
+  header{padding:18px;}main{padding:18px 14px 60px;}
+  .tabs .tab{font-size:9px;padding:11px 10px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div class="hb">
+      <div class="hico">⚖️</div>
+      <div class="ht">
+        <h1>Sistema <span>Pericial Trabalhista</span></h1>
+        <p>Tiago Bernardes Nery · CREA-ES 033407/D · Engenheiro de Segurança do Trabalho</p>
+      </div>
+    </div>
+    <div class="hbadge">v2.0 · 2026</div>
+  </div>
+</header>
+<div class="gold-rule"></div>
+
+<div class="tabs">
+  <div class="tab active"  onclick="showTab('laudo')">⚖ Gerar Laudo</div>
+  <div class="tab" onclick="showTab('agenda')">📅 Agendamento</div>
+  <div class="tab" onclick="showTab('esclar')">📋 Esclarecimentos</div>
+  <div class="tab" onclick="showTab('hist')">📂 Histórico</div>
+  <div class="tab" onclick="showTab('cfg')">⚙ Configurações</div>
+</div>
+
+<main>
+
+<!-- ══════════ ABA: LAUDO ══════════ -->
+<div id="tab-laudo" class="panel active">
+  <div class="steps" id="steps">
+    <div class="step active" id="st1"><div class="sdot">1</div><div class="slbl">Processo</div></div>
+    <div class="step" id="st2"><div class="sdot">2</div><div class="slbl">Dados</div></div>
+    <div class="step" id="st3"><div class="sdot">3</div><div class="slbl">Agentes</div></div>
+    <div class="step" id="st4"><div class="sdot">4</div><div class="slbl">Laudo</div></div>
+  </div>
+
+  <!-- ETAPA 1 -->
+  <div id="et1">
+    <div class="sec">
+      <div class="sh"><span class="sn">01</span><span class="st">Entrada — Anexar PDF ou Preencher Manualmente</span></div>
+      <div class="dz" id="dz1" onclick="document.getElementById('pdf1').click()">
+        <div class="dzico">📄</div>
+        <strong>Clique ou arraste o PDF do processo / ata de audiência</strong>
+        <p>Extrai automaticamente: partes, função, período, endereço, e-mails, quesitos</p>
+      </div>
+      <input type="file" id="pdf1" accept=".pdf" style="display:none" onchange="lerPDF(this,'laudo')">
+      <div class="fi-box" id="fi1"></div>
+      <div class="sw" id="sw1"><div class="sp"></div><span>Lendo PDF e extraindo dados…</span></div>
+    </div>
+    <div style="text-align:center;margin:10px 0;font-size:12px;color:var(--mid);">— ou preencha manualmente —</div>
+    <div class="sec">
+      <div class="g g2">
+        <div class="f s2"><label>Nº do Processo <span class="req">*</span></label><input id="l-proc" placeholder="0000157-61.2026.5.17.0131"></div>
+        <div class="f"><label>Vara do Trabalho <span class="req">*</span></label><input id="l-vara" placeholder="1ª Vara do Trabalho de Cachoeiro de Itapemirim/ES"></div>
+        <div class="f"><label>Data da Diligência <span class="req">*</span></label><input type="date" id="l-data"></div>
+        <div class="f"><label>Hora</label><input type="time" id="l-hora" value="09:00"></div>
+        <div class="f"><label>Reclamante <span class="req">*</span></label><input id="l-rec" placeholder="Nome completo"></div>
+        <div class="f"><label>Reclamada(s) <span class="req">*</span></label><input id="l-red" placeholder="Razão social (use ; para múltiplas)"></div>
+        <div class="f s2"><label>Endereço da Empresa</label><input id="l-end" placeholder="Rua, nº, Bairro – Cidade/UF, CEP"></div>
+        <div class="f s2"><label>E-mails das Partes (Adv. Reclamante; Adv. Reclamada; outros)</label><input id="l-emails" placeholder="email1@...; email2@..."></div>
+      </div>
+    </div>
+    <div class="acts"><button class="btn btn-p" onclick="irEt(2)">Avançar → Dados Funcionais</button></div>
+  </div>
+
+  <!-- ETAPA 2 -->
+  <div id="et2" style="display:none">
+    <div class="sec">
+      <div class="sh"><span class="sn">02</span><span class="st">Dados Funcionais</span></div>
+      <div class="g g2">
+        <div class="f"><label>Cargo / Função <span class="req">*</span></label><input id="l-func" placeholder="Ex.: Auxiliar de Produção"></div>
+        <div class="f"><label>Alteração de Função</label><input id="l-func2" placeholder="Ex.: 01/01/2024 – Encadernador"></div>
+        <div class="f"><label>Admissão <span class="req">*</span></label><input type="date" id="l-adm"></div>
+        <div class="f"><label>Demissão</label><input type="date" id="l-dem"></div>
+        <div class="f s2"><label>Atividades Desempenhadas <span class="req">*</span></label><textarea id="l-ativ" style="min-height:90px;" placeholder="Descreva detalhadamente as atividades…"></textarea></div>
+        <div class="f"><label>Local / Setor</label><input id="l-local" placeholder="Ex.: Setor de produção, Galpão B"></div>
+        <div class="f"><label>Jornada</label><input id="l-jorn" placeholder="Ex.: 44h semanais, seg–sáb, 07h–16h"></div>
+        <div class="f s2"><label>Presentes na Diligência</label><textarea id="l-pres" placeholder="- Nome – Qualificação&#10;- Nome – Qualificação"></textarea></div>
+        <div class="f"><label>Documentos Analisados</label><textarea id="l-dok" placeholder="PPRA, PCMSO, fichas de EPI, LTCAT…"></textarea></div>
+        <div class="f"><label>Documentos Não Apresentados</label><textarea id="l-dok2" placeholder="Ex.: Ficha de EPI não apresentada…"></textarea></div>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn btn-s" onclick="irEt(1)">← Voltar</button>
+      <button class="btn btn-p" onclick="irEt(3)">Avançar → Agentes Nocivos</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 3 -->
+  <div id="et3" style="display:none">
+    <div class="sec">
+      <div class="sh"><span class="sn">03</span><span class="st">Agentes Nocivos / Perigosos</span></div>
+      <div id="agentes-wrap"></div>
+      <div class="acts" style="margin-top:14px;"><button class="btn btn-add" onclick="addAg()">+ Adicionar Agente</button></div>
+    </div>
+    <div class="sec">
+      <div class="sh"><span class="sn">04</span><span class="st">Observações e Quesitos</span></div>
+      <div class="g g2">
+        <div class="f"><label>Observações Gerais</label><textarea id="l-obs" placeholder="Fatos relevantes, declarações de preposto…"></textarea></div>
+        <div class="f"><label>Quesitos do Reclamante</label><textarea id="l-qr"></textarea></div>
+        <div class="f s2"><label>Quesitos da(s) Reclamada(s)</label><textarea id="l-qrd"></textarea></div>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn btn-s" onclick="irEt(2)">← Voltar</button>
+      <button class="btn btn-p" onclick="gerarLaudo()">⚖ Gerar Laudo Completo</button>
+    </div>
+    <div class="sw" id="sw-laudo"><div class="sp"></div><span>A IA está elaborando o laudo no seu formato…</span></div>
+    <div class="sb" id="sb-laudo"></div>
+  </div>
+
+  <!-- ETAPA 4 -->
+  <div id="et4" style="display:none">
+    <div class="outbox" id="out-laudo" style="display:block">
+      <div class="outh">
+        <span>Laudo Pericial Gerado</span>
+        <div class="outh-btns">
+          <button class="bsm" onclick="copiar('out-laudo-body')">📋 Copiar</button>
+          <button class="bsm bl" onclick="baixar('out-laudo-body','Laudo')">⬇ Baixar .rtf</button>
+        </div>
+      </div>
+      <div class="outbody" id="out-laudo-body"></div>
+    </div>
+    <div class="acts" style="margin-top:14px;">
+      <button class="btn btn-s" onclick="novoLaudo()">+ Novo Laudo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ABA: AGENDAMENTO ══════════ -->
+<div id="tab-agenda" class="panel">
+  <div class="sec">
+    <div class="sh"><span class="sn">01</span><span class="st">Processos para Agendar</span></div>
+    <p style="font-size:12px;color:var(--mid);margin-bottom:14px;">Anexe um ou mais PDFs de processos. O sistema extrai os dados, monta a rota otimizada e gera os e-mails de convocação.</p>
+
+    <div class="dz" id="dz-ag" onclick="document.getElementById('pdf-ag').click()">
+      <div class="dzico">📁</div>
+      <strong>Clique ou arraste os PDFs dos processos</strong>
+      <p>Pode anexar vários de uma vez para otimizar a rota do dia</p>
+    </div>
+    <input type="file" id="pdf-ag" accept=".pdf" multiple style="display:none" onchange="lerPDFsAgenda(this)">
+    <div class="fi-box" id="fi-ag"></div>
+    <div class="sw" id="sw-ag"><div class="sp"></div><span>Extraindo dados dos processos…</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">02</span><span class="st">Dados da Perícia</span></div>
+    <div class="g g2">
+      <div class="f"><label>Data da(s) Perícia(s)</label><input type="date" id="ag-data"></div>
+      <div class="f"><label>Horário de Início (1ª perícia)</label><input type="time" id="ag-hora" value="09:00"></div>
+      <div class="f"><label>Tempo médio por perícia (minutos)</label><input type="number" id="ag-tempo" value="120"></div>
+      <div class="f"><label>Cidade Base (saída)</label><input id="ag-base" value="Vitória/ES" placeholder="Cidade de onde você parte"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">03</span><span class="st">Perícias do Dia</span></div>
+    <div id="pericias-wrap"></div>
+    <div class="acts"><button class="btn btn-add" onclick="addPericia()">+ Adicionar Perícia Manualmente</button></div>
+  </div>
+
+  <div class="acts">
+    <button class="btn btn-p" onclick="gerarAgenda()">📅 Gerar Rota + E-mails</button>
+  </div>
+  <div class="sw" id="sw-ag2"><div class="sp"></div><span>Calculando rota e gerando e-mails de convocação…</span></div>
+
+  <!-- RESULTADO AGENDA -->
+  <div id="res-agenda" style="display:none">
+    <div class="rota-box" id="rota-display"></div>
+
+    <div style="margin-top:20px;">
+      <div class="sh"><span class="sn">04</span><span class="st">E-mails de Convocação Gerados</span></div>
+      <div id="emails-display"></div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <div class="sh"><span class="sn">05</span><span class="st">Petição de Marcação para o Juízo</span></div>
+      <div class="outbox" style="display:block">
+        <div class="outh">
+          <span>Petição – Marcação da Diligência Pericial</span>
+          <div class="outh-btns">
+            <button class="bsm" onclick="copiar('peticao-body')">📋 Copiar</button>
+            <button class="bsm bl" onclick="baixar('peticao-body','Peticao_Marcacao')">⬇ Baixar .rtf</button>
+          </div>
+        </div>
+        <div class="outbody" id="peticao-body"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ABA: ESCLARECIMENTOS ══════════ -->
+<div id="tab-esclar" class="panel">
+  <div class="sec">
+    <div class="sh"><span class="sn">01</span><span class="st">Processo e Laudo de Referência</span></div>
+    <div class="g g2">
+      <div class="f"><label>Nº do Processo <span class="req">*</span></label><input id="e-proc" placeholder="0002005-20.2025.5.17.0131"></div>
+      <div class="f"><label>Vara do Trabalho</label><input id="e-vara" placeholder="1ª Vara do Trabalho de Cachoeiro de Itapemirim/ES"></div>
+      <div class="f"><label>Reclamante <span class="req">*</span></label><input id="e-rec" placeholder="Nome completo"></div>
+      <div class="f"><label>Reclamada(s) <span class="req">*</span></label><input id="e-red" placeholder="Razão social"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">02</span><span class="st">Anexar Contestação / Impugnação</span></div>
+    <p style="font-size:12px;color:var(--mid);margin-bottom:12px;">Anexe o PDF da manifestação das partes. O sistema identifica cada ponto contestado e gera as respostas no seu formato.</p>
+    <div class="dz" id="dz-esc" onclick="document.getElementById('pdf-esc').click()">
+      <div class="dzico">📋</div>
+      <strong>Clique ou arraste o PDF da contestação / impugnação</strong>
+      <p>Pode anexar mais de um (reclamante + reclamada)</p>
+    </div>
+    <input type="file" id="pdf-esc" accept=".pdf" multiple style="display:none" onchange="lerPDFEsclarec(this)">
+    <div class="fi-box" id="fi-esc"></div>
+    <div class="sw" id="sw-esc"><div class="sp"></div><span>Lendo contestação…</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">03</span><span class="st">Ou Cole o Texto da Contestação</span></div>
+    <div class="g g3">
+      <div class="f">
+        <label>Manifestação do Reclamante (ID do documento)</label>
+        <input id="e-id-rec" placeholder="Ex.: ID. 12312312">
+        <textarea id="e-cont-rec" style="margin-top:6px;min-height:100px;" placeholder="Cole aqui os quesitos / pontos contestados pelo reclamante…"></textarea>
+      </div>
+      <div class="f">
+        <label>Manifestação da 1ª Reclamada (ID do documento)</label>
+        <input id="e-id-red1" placeholder="Ex.: ID. 123123123">
+        <textarea id="e-cont-red1" style="margin-top:6px;min-height:100px;" placeholder="Cole aqui os quesitos / pontos contestados pela 1ª reclamada…"></textarea>
+      </div>
+      <div class="f">
+        <label>Manifestação da 2ª Reclamada (se houver)</label>
+        <input id="e-id-red2" placeholder="Ex.: ID. 456456456">
+        <textarea id="e-cont-red2" style="margin-top:6px;min-height:100px;" placeholder="Cole aqui os quesitos / pontos contestados pela 2ª reclamada…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">04</span><span class="st">Resumo das Conclusões do Laudo Original</span></div>
+    <div class="f">
+      <label>Principais Conclusões / Argumentos Técnicos do Laudo (para embasar as respostas)</label>
+      <textarea id="e-conc-laudo" style="min-height:90px;" placeholder="Ex.: Ruído: 76,21 dB(A), abaixo do limite; Agentes biológicos: insalubridade grau máximo – contato com lixo urbano (Anexo 14 NR-15); EPI ficha não apresentada…"></textarea>
+    </div>
+  </div>
+
+  <div class="acts">
+    <button class="btn btn-p" onclick="gerarEsclarec()">📋 Gerar Esclarecimentos</button>
+  </div>
+  <div class="sw" id="sw-esclar"><div class="sp"></div><span>Gerando esclarecimentos periciais…</span></div>
+  <div class="sb" id="sb-esclar"></div>
+
+  <div class="outbox" id="out-esclar">
+    <div class="outh">
+      <span>Esclarecimentos Periciais Gerados</span>
+      <div class="outh-btns">
+        <button class="bsm" onclick="copiar('out-esclar-body')">📋 Copiar</button>
+        <button class="bsm bl" onclick="baixar('out-esclar-body','Esclarecimentos')">⬇ Baixar .rtf</button>
+      </div>
+    </div>
+    <div class="outbody" id="out-esclar-body"></div>
+  </div>
+</div>
+
+<!-- ══════════ ABA: HISTÓRICO ══════════ -->
+<div id="tab-hist" class="panel">
+  <div id="hist-wrap"><div class="hempty"><div style="font-size:36px">📁</div><p style="margin-top:10px;">Nenhum documento gerado ainda nesta sessão.</p></div></div>
+</div>
+
+<!-- ══════════ ABA: CONFIG ══════════ -->
+<div id="tab-cfg" class="panel">
+  <div class="cfg-info">Estes dados são inseridos automaticamente em todos os documentos gerados. Preencha uma vez por sessão.</div>
+  <div class="sec">
+    <div class="sh"><span class="sn">01</span><span class="st">Identificação do Perito</span></div>
+    <div class="g g2">
+      <div class="f"><label>Nome Completo</label><input id="c-nome" value="TIAGO BERNARDES NERY"></div>
+      <div class="f"><label>Registro</label><input id="c-crea" value="CREA-ES 033407/D"></div>
+      <div class="f"><label>Título</label><input id="c-tit" value="Engenheiro de Segurança do Trabalho"></div>
+      <div class="f"><label>Cidade/UF (assinatura)</label><input id="c-cid" value="Vitória/ES"></div>
+      <div class="f"><label>Telefone</label><input id="c-tel" value="(28) 9 9966-3672"></div>
+      <div class="f"><label>E-mail</label><input id="c-mail" value="tiagobnery.perito@gmail.com"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sh"><span class="sn">02</span><span class="st">Dados Bancários</span></div>
+    <div class="g g3">
+      <div class="f"><label>Banco</label><input id="c-banco" value="Banco Santander"></div>
+      <div class="f"><label>Código</label><input id="c-bcod" value="033"></div>
+      <div class="f"><label>Agência</label><input id="c-ag" value="3345"></div>
+      <div class="f"><label>Conta Corrente</label><input id="c-cc" value="02.009916.6"></div>
+      <div class="f"><label>CPF</label><input id="c-cpf" value="120.381.787-80"></div>
+      <div class="f"><label>Honorários</label><input id="c-hon" value="R$ 4.000,00 (quatro mil reais)"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sh"><span class="sn">03</span><span class="st">Equipamentos de Medição</span></div>
+    <div class="g g2">
+      <div class="f s2"><label>Audiodosímetro</label><input id="c-audio" value="INLITE, modelo DOSEMAX V2, nº série 2509060960AA, certificação nº 09928/25R"></div>
+      <div class="f s2"><label>Calibrador</label><input id="c-calib" value="INLITE, modelo CALPRO, nº série 25100038, certificação nº 0575/2025"></div>
+      <div class="f s2"><label>Termômetro IBUTG</label><input id="c-ibutg" value="INLITE, modelo ITEMP V2, nº série 2511020680BA, certificação nº LT-608 423"></div>
+    </div>
+  </div>
+  <div class="acts"><button class="btn btn-p" onclick="salvarCfg()">Salvar Configurações</button></div>
+  <div class="sb" id="sb-cfg"></div>
+</div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let etapa = 1;
+let agCount = 0;
+let periciaCount = 0;
+let historico = [];
+let textoAtual = { laudo:'', esclar:'', agenda:'' };
+
+const TIPOS_AG = [
+  "Ruído Contínuo ou Intermitente – Anexo 1 da NR-15",
+  "Calor – Anexo 3 da NR-15",
+  "Frio – Anexo 9 da NR-15",
+  "Radiações Ionizantes – Anexo 5 da NR-15",
+  "Radiações Não Ionizantes – Anexo 7 da NR-15",
+  "Vibração – Anexo 8 da NR-15",
+  "Pressões Hiperbáricas – Anexo 6 da NR-15",
+  "Agentes Biológicos – Anexo 14 da NR-15",
+  "Agentes Químicos – Anexo 11 da NR-15",
+  "Agentes Químicos – Anexo 13 da NR-15",
+  "Poeiras Minerais – Anexo 12 da NR-15",
+  "Eletricidade – Periculosidade (NR-16)",
+  "Explosivos – Periculosidade (NR-16)",
+  "Inflamáveis / Líquidos Combustíveis – Periculosidade (NR-16)",
+  "Roubos e Violência – Periculosidade (NR-16)",
+  "Outro (especificar)"
+];
+
+// ═══════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (id === 'hist') renderHist();
+}
+
+// ═══════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════
+function cfg() {
+  return {
+    nome: v('c-nome'), crea: v('c-crea'), tit: v('c-tit'),
+    cid: v('c-cid'), tel: v('c-tel'), mail: v('c-mail'),
+    banco: v('c-banco'), bcod: v('c-bcod'), ag: v('c-ag'),
+    cc: v('c-cc'), cpf: v('c-cpf'), hon: v('c-hon'),
+    audio: v('c-audio'), calib: v('c-calib'), ibutg: v('c-ibutg'),
+  };
+}
+function salvarCfg() {
+  showSB('sb-cfg', 'ok', '✓ Configurações salvas nesta sessão.');
+  setTimeout(() => hideSB('sb-cfg'), 3000);
+}
+
+// ═══════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════
+function v(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function showSB(id, cls, msg) { const el = document.getElementById(id); el.className = 'sb ' + cls; el.textContent = msg; el.style.display = 'block'; }
+function hideSB(id) { document.getElementById(id).style.display = 'none'; }
+function showSW(id) { document.getElementById(id).style.display = 'flex'; }
+function hideSW(id) { document.getElementById(id).style.display = 'none'; }
+
+function fmtData(str) {
+  if (!str) return '___/___/______';
+  try { return new Date(str + 'T12:00:00').toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' }); }
+  catch(e) { return str; }
+}
+
+function copiar(bodyId) {
+  navigator.clipboard.writeText(document.getElementById(bodyId).textContent).then(() => {
+    const btn = event.currentTarget;
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copiado!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+function baixar(bodyId, prefixo) {
+  const txt = document.getElementById(bodyId).textContent;
+  const rtf = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}}\\f0\\fs24 ${txt.replace(/[\\{}]/g,'\\$&').replace(/\n/g,'\\par ')}}`;
+  const blob = new Blob([rtf], { type: 'application/rtf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const proc = v('l-proc') || v('e-proc') || 'doc';
+  a.download = `${prefixo}_${proc.replace(/[^0-9]/g,'').substring(0,10)}.rtf`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function fileToB64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = () => rej(new Error('Falha ao ler arquivo'));
+    r.readAsDataURL(file);
+  });
+}
+
+async function chamarIA(prompt, maxTokens = 8000) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: maxTokens,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.content.map(c => c.text || '').join('');
+}
+
+async function chamarIAcomPDF(b64, prompt, maxTokens = 2000) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: maxTokens,
+      messages: [{
+        role: 'user',
+        content: [
+          { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64 } },
+          { type: 'text', text: prompt }
+        ]
+      }]
+    })
+  });
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.content.map(c => c.text || '').join('');
+}
+
+// ═══════════════════════════════════════════
+// PDF LEITURA – LAUDO
+// ═══════════════════════════════════════════
+async function lerPDF(input, modo) {
+  const file = input.files[0];
+  if (!file) return;
+  const fiEl = document.getElementById('fi1');
+  showSW('sw1'); fiEl.style.display = 'none';
+
+  try {
+    const b64 = await fileToB64(file);
+    const prompt = `Analise o PDF do processo trabalhista e extraia os dados em JSON puro (sem markdown):
+{"num_processo":"","vara":"","reclamante":"","reclamadas":"","endereco_empresa":"","emails_partes":"(adv. rec): email; (adv. red): email","funcao":"","admissao":"YYYY-MM-DD","demissao":"YYYY-MM-DD","quesitos_reclamante":"","quesitos_reclamada":""}
+Responda APENAS com o JSON.`;
+
+    const txt = await chamarIAcomPDF(b64, prompt);
+    const d = JSON.parse(txt.replace(/```json|```/g,'').trim());
+
+    if (d.num_processo) document.getElementById('l-proc').value = d.num_processo;
+    if (d.vara) document.getElementById('l-vara').value = d.vara;
+    if (d.reclamante) document.getElementById('l-rec').value = d.reclamante;
+    if (d.reclamadas) document.getElementById('l-red').value = d.reclamadas;
+    if (d.endereco_empresa) document.getElementById('l-end').value = d.endereco_empresa;
+    if (d.emails_partes) document.getElementById('l-emails').value = d.emails_partes;
+    if (d.funcao) document.getElementById('l-func').value = d.funcao;
+    if (d.admissao) { try { document.getElementById('l-adm').value = d.admissao; } catch(e){} }
+    if (d.demissao) { try { document.getElementById('l-dem').value = d.demissao; } catch(e){} }
+    if (d.quesitos_reclamante) document.getElementById('l-qr').value = d.quesitos_reclamante;
+    if (d.quesitos_reclamada) document.getElementById('l-qrd').value = d.quesitos_reclamada;
+
+    hideSW('sw1');
+    fiEl.style.display = 'block';
+    fiEl.textContent = `✓ ${file.name} — Dados extraídos. Revise e avance.`;
+  } catch(err) {
+    hideSW('sw1');
+    fiEl.style.display = 'block';
+    fiEl.style.cssText = 'display:block;background:#fdf2f2;border:1px solid #f5c6c6;color:#8b2e2e;border-radius:3px;padding:9px 12px;font-size:12px;margin-top:8px;';
+    fiEl.textContent = 'Erro ao ler PDF: ' + err.message + '. Preencha manualmente.';
+  }
+}
+
+// ═══════════════════════════════════════════
+// STEPS – LAUDO
+// ═══════════════════════════════════════════
+function irEt(n) {
+  if (n === 2) {
+    if (!v('l-proc') || !v('l-vara') || !v('l-rec') || !v('l-red')) {
+      alert('Preencha: Nº Processo, Vara, Reclamante e Reclamada.'); return;
+    }
+  }
+  if (n === 3) {
+    if (!v('l-func')) { alert('Informe a função do reclamante.'); return; }
+    if (document.getElementById('agentes-wrap').children.length === 0) addAg();
+  }
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('et' + i);
+    if (el) el.style.display = i === n ? '' : 'none';
+    const s = document.getElementById('st' + i);
+    if (s) { s.classList.remove('active','done'); if (i < n) s.classList.add('done'); else if (i === n) s.classList.add('active'); }
+  }
+  etapa = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════
+// AGENTES
+// ═══════════════════════════════════════════
+function addAg() {
+  agCount++;
+  const n = agCount;
+  const wrap = document.getElementById('agentes-wrap');
+  const div = document.createElement('div');
+  div.className = 'agcard'; div.id = 'ag-' + n;
+  div.innerHTML = `
+  <div class="aghdr">
+    <div class="aglbl">Agente <span>#${n}</span></div>
+    <button class="btn-rm" onclick="document.getElementById('ag-${n}').remove()">✕ Remover</button>
+  </div>
+  <div class="g g2">
+    <div class="f s2"><label>Tipo de Agente *</label>
+      <select id="tp-${n}" onchange="this.value==='Outro (especificar)'?document.getElementById('out-${n}').style.display='':document.getElementById('out-${n}').style.display='none'">
+        <option value="">Selecione…</option>${TIPOS_AG.map(t=>`<option>${t}</option>`).join('')}
+      </select>
+    </div>
+    <div class="f s2" id="out-${n}" style="display:none"><label>Especifique</label><input id="outro-${n}" placeholder="Agente e Anexo NR-15 aplicável"></div>
+    <div class="f s2"><label>Descrição da Exposição / Fonte Geradora *</label><textarea id="desc-${n}" style="min-height:80px;" placeholder="Fonte geradora, forma de exposição, frequência, tempo…"></textarea></div>
+    <div class="f"><label>Medições / Valores</label><input id="med-${n}" placeholder="Ex.: 89,5 dB(A); 32,5°C IBUTG"></div>
+    <div class="f"><label>Limite de Tolerância</label><input id="lim-${n}" placeholder="Ex.: 85 dB(A) – NR-15 Anexo 1 (8h)"></div>
+    <div class="f"><label>EPI Fornecido</label><input id="epi-${n}" placeholder="Ex.: Protetor auricular – CA 12345"></div>
+    <div class="f"><label>Eficácia do EPI</label>
+      <select id="ef-${n}">
+        <option value="">—</option>
+        <option>EPI eficaz – neutraliza a nocividade</option>
+        <option>EPI não eficaz – atenuação insuficiente</option>
+        <option>EPI não fornecido</option>
+        <option>EPI fornecido sem comprovação (ficha não apresentada)</option>
+        <option>EPC adotado – eficaz</option>
+        <option>EPC adotado – ineficaz ou ausente</option>
+      </select>
+    </div>
+    <div class="f s2"><label>Conclusão *</label>
+      <div class="rg">
+        <label><input type="radio" name="c-${n}" value="INSALUBRE – Grau Máximo (40%)"> Insalubre – Grau Máximo (40%)</label>
+        <label><input type="radio" name="c-${n}" value="INSALUBRE – Grau Médio (20%)"> Insalubre – Grau Médio (20%)</label>
+        <label><input type="radio" name="c-${n}" value="INSALUBRE – Grau Mínimo (10%)"> Insalubre – Grau Mínimo (10%)</label>
+        <label><input type="radio" name="c-${n}" value="PERIGOSO (30%)"> Perigoso (30%)</label>
+        <label><input type="radio" name="c-${n}" value="NÃO INSALUBRE / NÃO PERIGOSO"> Não Insalubre / Não Perigoso</label>
+      </div>
+    </div>
+    <div class="f s2"><label>Notas extras para a IA</label><textarea id="nota-${n}" style="min-height:50px;" placeholder="Contexto adicional, situações específicas, documentos analisados…"></textarea></div>
+  </div>`;
+  wrap.appendChild(div);
+}
+
+// ═══════════════════════════════════════════
+// GERAR LAUDO
+// ═══════════════════════════════════════════
+async function gerarLaudo() {
+  const C = cfg();
+  const agentes = [];
+  document.querySelectorAll('.agcard').forEach(card => {
+    const id = card.id.replace('ag-','');
+    const tipo = document.getElementById('tp-'+id)?.value || '';
+    const outro = document.getElementById('outro-'+id)?.value || '';
+    const conc = document.querySelector(`input[name="c-${id}"]:checked`)?.value || '(não definida)';
+    agentes.push({
+      nome: tipo === 'Outro (especificar)' ? outro : tipo,
+      desc: v('desc-'+id), med: v('med-'+id), lim: v('lim-'+id),
+      epi: v('epi-'+id), ef: v('ef-'+id), conc, nota: v('nota-'+id)
+    });
+  });
+  if (!agentes.length) { alert('Adicione ao menos um agente.'); return; }
+
+  showSW('sw-laudo'); hideSB('sb-laudo');
+
+  const agTxt = agentes.map((a,i) =>
+    `Agente ${i+1}: ${a.nome}\nExposição: ${a.desc}\nMedição: ${a.med||'N/A'}\nLimite: ${a.lim||'N/A'}\nEPI: ${a.epi||'N/A'} | Eficácia: ${a.ef||'N/A'}\nCONCLUSÃO: ${a.conc}\nNotas: ${a.nota||'N/A'}`
+  ).join('\n\n');
+
+  const prompt = `Você é assistente especializado em laudos periciais trabalhistas brasileiros do perito ${C.nome} (${C.crea}).
+Elabore LAUDO PERICIAL COMPLETO no formato exato do perito.
+
+PROCESSO: ${v('l-proc')} | VARA: ${v('l-vara')}
+DATA DA DILIGÊNCIA: ${fmtData(v('l-data'))}, às ${v('l-hora')}h
+RECLAMANTE: ${v('l-rec')} | RECLAMADA(S): ${v('l-red')}
+ENDEREÇO: ${v('l-end')}
+PRESENTES: ${v('l-pres')||'não informados'}
+FUNÇÃO: ${v('l-func')}${v('l-func2') ? ' | Alteração: '+v('l-func2') : ''}
+ADMISSÃO: ${v('l-adm')} | DEMISSÃO: ${v('l-dem')}
+ATIVIDADES: ${v('l-ativ')}
+LOCAL/SETOR: ${v('l-local')} | JORNADA: ${v('l-jorn')}
+DOCUMENTOS ANALISADOS: ${v('l-dok')||'N/A'}
+DOCUMENTOS NÃO APRESENTADOS: ${v('l-dok2')||'N/A'}
+OBSERVAÇÕES: ${v('l-obs')||'N/A'}
+QUESITOS RECLAMANTE: ${v('l-qr')||'N/A'}
+QUESITOS RECLAMADA(S): ${v('l-qrd')||'N/A'}
+
+AGENTES ANALISADOS:
+${agTxt}
+
+PERITO: ${C.nome} | ${C.crea} | ${C.tit} | ${C.cid} | ${C.tel} | ${C.mail}
+BANCO: ${C.banco} (${C.bcod}) | Ag: ${C.ag} | CC: ${C.cc} | CPF: ${C.cpf} | Honorários: ${C.hon}
+AUDIODOSÍMETRO: ${C.audio} | CALIBRADOR: ${C.calib} | IBUTG: ${C.ibutg}
+
+ESTRUTURA OBRIGATÓRIA:
+1-OBJETIVO | 2-INFORMAÇÕES GERAIS (incluir honorários e dados bancários) | 3-METODOLOGIA | 4-FUNDAMENTAÇÃO LEGAL (Art.189 e 191 CLT, Art.473 NCPC, NR-15, NR-6) | 5-FUNDAMENTAÇÃO TÉCNICA (3 obras bibliográficas padrão) | 6-DADOS FUNCIONAIS (tabela CARGO/ADMISSÃO/DEMISSÃO) | 7-LOCAIS E ATIVIDADES (tabela FUNÇÃO/ATIVIDADES) | 8-ANÁLISE (tabela resumo de agentes + subseções 8.X.1 Origem, 8.X.2 Aspecto técnico e legal com texto das normas, 8.X.3 Avaliação/EPI, 8.X.4 Conclusão) | 9-RESPOSTAS AOS QUESITOS (format: "Conforme detalhadamente exposto no item X do Laudo Pericial." quando possível) | 10-CONSIDERAÇÕES GERAIS (4 pontos padrão) | 11-SÍNTESE DAS CONCLUSÕES (tabela AGENTE/CONCLUSÃO)
+
+REGRAS:
+- Para ruído: inclua tabela completa Anexo 1 NR-15 e tabela resultado medição vs limite
+- Para calor: inclua critérios Anexo 3 e tabela IBUTG medido vs limite com taxa metabólica
+- Para Anexo 13: transcreva o trecho legal específico do agente + seção NR-6 sobre EPI
+- Para Anexo 14: transcreva o item "lixo urbano" ou o agente específico do Anexo 14
+- Para periculosidade: use NR-16 com item específico
+- Linguagem técnico-jurídica formal idêntica ao estilo do perito
+- Para NÃO INSALUBRE: fundamente tecnicamente (valor abaixo do limite / exposição eventual / ausência de enquadramento)
+- Para INSALUBRE/PERIGOSO: fundamente rigorosamente e conclua o grau
+- Rodapé: ${C.tel} | ${C.mail}
+- Redija o laudo COMPLETO, sem omissões.`;
+
+  try {
+    const texto = await chamarIA(prompt, 8000);
+    textoAtual.laudo = texto;
+    hideSW('sw-laudo');
+    historico.unshift({
+      tipo:'laudo', id:Date.now(),
+      processo: v('l-proc'), reclamante: v('l-rec'), reclamada: v('l-red').split(';')[0].trim(),
+      data: new Date().toLocaleDateString('pt-BR'),
+      agentes: agentes.map(a=>a.nome).join(', '),
+      conclusoes: agentes.map(a=>a.conc),
+      texto
+    });
+    irEt(4);
+    document.getElementById('out-laudo-body').textContent = texto;
+  } catch(err) {
+    hideSW('sw-laudo');
+    showSB('sb-laudo','err','Erro: ' + err.message);
+  }
+}
+
+function novoLaudo() {
+  if (!confirm('Iniciar novo laudo? O atual fica salvo no Histórico.')) return;
+  ['l-proc','l-vara','l-rec','l-red','l-end','l-emails','l-func','l-func2','l-local','l-jorn','l-pres','l-dok','l-dok2','l-obs','l-qr','l-qrd','l-ativ'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  ['l-data','l-adm','l-dem'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('l-hora').value = '09:00';
+  document.getElementById('agentes-wrap').innerHTML = '';
+  agCount = 0;
+  document.getElementById('fi1').style.display = 'none';
+  irEt(1);
+}
+
+// ═══════════════════════════════════════════
+// AGENDAMENTO
+// ═══════════════════════════════════════════
+let periciasDia = [];
+
+async function lerPDFsAgenda(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  showSW('sw-ag');
+  document.getElementById('fi-ag').style.display = 'none';
+
+  for (const file of files) {
+    try {
+      const b64 = await fileToB64(file);
+      const prompt = `Extraia do PDF do processo trabalhista em JSON puro:
+{"num_processo":"","vara":"","reclamante":"","reclamadas":"","endereco_empresa":"","cep":"","cidade":"","emails_adv_rec":"","emails_adv_red":"","emails_outros":""}
+Responda APENAS com o JSON.`;
+      const txt = await chamarIAcomPDF(b64, prompt, 800);
+      const d = JSON.parse(txt.replace(/```json|```/g,'').trim());
+      addPericiaComDados(d, file.name);
+    } catch(e) {
+      addPericia();
+    }
+  }
+
+  hideSW('sw-ag');
+  const fi = document.getElementById('fi-ag');
+  fi.style.display = 'block';
+  fi.textContent = `✓ ${files.length} processo(s) lido(s). Revise os dados abaixo.`;
+}
+
+function addPericia(dados) {
+  periciaCount++;
+  const n = periciaCount;
+  const wrap = document.getElementById('pericias-wrap');
+  const div = document.createElement('div');
+  div.className = 'pcard'; div.id = 'pc-' + n;
+  div.innerHTML = `
+  <div class="pcard-hdr">
+    <div class="pcard-lbl">Perícia #${n}</div>
+    <button class="btn-rm" onclick="document.getElementById('pc-${n}').remove()">✕</button>
+  </div>
+  <div class="g g2">
+    <div class="f"><label>Nº do Processo</label><input id="pc-proc-${n}" placeholder="0000000-00.0000.0.00.0000"></div>
+    <div class="f"><label>Reclamante</label><input id="pc-rec-${n}" placeholder="Nome completo"></div>
+    <div class="f s2"><label>Reclamada(s)</label><input id="pc-red-${n}" placeholder="Razão social"></div>
+    <div class="f s2"><label>Endereço da Empresa <span class="req">*</span></label><input id="pc-end-${n}" placeholder="Rua, nº, Bairro – Cidade/UF, CEP"></div>
+    <div class="f"><label>E-mails Adv. Reclamante</label><input id="pc-eml-r-${n}" placeholder="email@..."></div>
+    <div class="f"><label>E-mails Adv. Reclamada(s)</label><input id="pc-eml-d-${n}" placeholder="email@...; email2@..."></div>
+    <div class="f s2"><label>Outros e-mails (Prefeitura, Procuradoria, etc.)</label><input id="pc-eml-o-${n}" placeholder="email@..."></div>
+    <div class="f"><label>Ponto de Encontro (se diferente do endereço)</label><input id="pc-pt-${n}" placeholder="Ex.: Sede da 1ª Reclamada"></div>
+    <div class="f"><label>Observações</label><input id="pc-obs-${n}" placeholder="Ex.: posterior deslocamento para local de trabalho"></div>
+  </div>`;
+  wrap.appendChild(div);
+}
+
+function addPericiaComDados(d, filename) {
+  addPericia();
+  const n = periciaCount;
+  if (d.num_processo) document.getElementById(`pc-proc-${n}`).value = d.num_processo;
+  if (d.reclamante) document.getElementById(`pc-rec-${n}`).value = d.reclamante;
+  if (d.reclamadas) document.getElementById(`pc-red-${n}`).value = d.reclamadas;
+  if (d.endereco_empresa) document.getElementById(`pc-end-${n}`).value = d.endereco_empresa + (d.cidade ? ' – ' + d.cidade : '') + (d.cep ? ', CEP ' + d.cep : '');
+  if (d.emails_adv_rec) document.getElementById(`pc-eml-r-${n}`).value = d.emails_adv_rec;
+  if (d.emails_adv_red) document.getElementById(`pc-eml-d-${n}`).value = d.emails_adv_red;
+  if (d.emails_outros) document.getElementById(`pc-eml-o-${n}`).value = d.emails_outros;
+}
+
+async function gerarAgenda() {
+  const pericias = [];
+  document.querySelectorAll('.pcard').forEach(card => {
+    const id = card.id.replace('pc-','');
+    pericias.push({
+      proc: v('pc-proc-'+id), rec: v('pc-rec-'+id), red: v('pc-red-'+id),
+      end: v('pc-end-'+id), emlR: v('pc-eml-r-'+id), emlD: v('pc-eml-d-'+id),
+      emlO: v('pc-eml-o-'+id), pt: v('pc-pt-'+id), obs: v('pc-obs-'+id)
+    });
+  });
+
+  if (!pericias.length) { alert('Adicione ao menos uma perícia.'); return; }
+
+  const data = v('ag-data'); const hora = v('ag-hora'); const tempo = parseInt(v('ag-tempo'))||120;
+  const base = v('ag-base'); const C = cfg();
+
+  showSW('sw-ag2');
+
+  const pTxt = pericias.map((p,i) =>
+    `Perícia ${i+1}: Processo ${p.proc} | Reclamante: ${p.rec} | Reclamada: ${p.red} | Endereço: ${p.end} | Emails Rec: ${p.emlR} | Emails Red: ${p.emlD} | Emails outros: ${p.emlO} | Ponto encontro: ${p.pt||'próprio endereço'} | Obs: ${p.obs||'N/A'}`
+  ).join('\n');
+
+  const prompt = `Você é assistente do perito judicial ${C.nome} (${C.crea}).
+Organize as seguintes perícias para o dia ${fmtData(data)}, partindo de ${base}, com horário inicial ${hora}, tempo médio por perícia ${tempo} minutos (incluindo deslocamento estimado entre locais).
+
+PERÍCIAS:
+${pTxt}
+
+TAREFAS:
+1. Defina a ordem de visita mais eficiente geograficamente (considere as cidades e bairros)
+2. Atribua horário de início para cada perícia considerando o tempo de deslocamento
+3. Gere o e-mail de convocação para cada perícia no formato EXATO abaixo
+4. Gere a petição de marcação para o juízo
+
+FORMATO DO E-MAIL DE CONVOCAÇÃO (replique para cada perícia):
+---
+ASSUNTO: Agendamento de Diligência Pericial – Processo [número] - [RECLAMANTE] x [RECLAMADA]
+
+Processo: [número]
+Reclamante: [nome]
+Reclamado: [nome]
+
+Em cumprimento à nomeação nos autos do processo, comunico que a diligência pericial está agendada para:
+
+Dia: [data por extenso (dia da semana)]
+Hora: [horário]h
+Local: [endereço completo]
+[se houver ponto de encontro diferente: "Ponto de encontro: [local], de onde haverá posterior deslocamento para o local de trabalho do Reclamante."]
+
+[se endereço incerto: "Caso qualquer das partes informe o endereço correto do local onde o reclamante efetivamente prestava serviços, a diligência poderá ser realizada diretamente no referido endereço, sendo as partes previamente comunicadas por este Perito acerca da alteração do local designado."]
+
+Solicito a gentileza de confirmarem ciência deste agendamento e, caso necessário, encaminharem eventuais observações ou informações adicionais até 48 horas antes da data marcada.
+
+Permaneço à disposição para esclarecimentos.
+
+Atenciosamente,
+
+Emails: Rte: [emails reclamante] ; Rda: [emails reclamada] [emails outros se houver]
+
+✆ ${C.tel}   🖂 ${C.mail}
+---
+
+FORMATO DA PETIÇÃO DE MARCAÇÃO (uma por processo, ou consolidada se múltiplas):
+---
+EXMO(A). DR(A). JUIZ(A) DA [VARA]
+Processo: [número]
+Reclamante: [nome]
+Reclamado: [nome]
+
+${C.nome}, perito nomeado nos autos em epígrafe, devidamente habilitado, vem, com o devido respeito, à presença de V. Exa., informar que a diligência pericial foi agendada para o dia [data], às [hora]h, tendo como ponto de encontro as dependências da Reclamada, situada na [endereço]. Informa, ainda, que as partes foram devidamente comunicadas acerca da data e horário da perícia, conforme e-mail anexo.
+
+O perito permanece à disposição para prestar quaisquer esclarecimentos adicionais que se fizerem necessários.
+
+Nestes termos, Pede deferimento.
+
+${C.cid}, [data atual por extenso].
+
+${C.nome}
+${C.tit}
+${C.crea}
+---
+
+Responda em texto corrido com:
+1. ROTA: lista numerada com horário, processo e endereço de cada parada
+2. EMAILS: cada e-mail separado por "---"
+3. PETICAO: a(s) petição(ões) para o juízo`;
+
+  try {
+    const texto = await chamarIA(prompt, 6000);
+    textoAtual.agenda = texto;
+    hideSW('sw-ag2');
+
+    // Parseia e exibe
+    const partes = texto.split(/(?=ROTA:|EMAILS:|PETICAO:)/i);
+    const rotaPart = partes.find(p => /^ROTA:/i.test(p.trim())) || '';
+    const emailPart = partes.find(p => /^EMAILS:/i.test(p.trim())) || '';
+    const peticaoPart = partes.find(p => /^PETICAO:/i.test(p.trim())) || '';
+
+    // Exibe rota
+    const rotaBox = document.getElementById('rota-display');
+    rotaBox.innerHTML = `<h3>🗺 Rota Otimizada – ${fmtData(data)}</h3><pre style="font-size:12px;line-height:1.7;white-space:pre-wrap;margin-top:10px;">${rotaPart.replace(/^ROTA:/i,'').trim()}</pre>`;
+
+    // Exibe emails
+    const emailsBox = document.getElementById('emails-display');
+    const emailsArr = emailPart.replace(/^EMAILS:/i,'').trim().split('---').filter(e => e.trim());
+    emailsBox.innerHTML = emailsArr.map((em, i) => `
+      <div class="outbox" style="display:block;margin-bottom:12px;">
+        <div class="outh"><span>E-mail de Convocação – Perícia ${i+1}</span>
+          <div class="outh-btns">
+            <button class="bsm" onclick="navigator.clipboard.writeText(this.closest('.outbox').querySelector('.outbody').textContent)">📋 Copiar</button>
+            <button class="bsm bl" onclick="abrirMailto(this.closest('.outbox').querySelector('.outbody').textContent)">📧 Abrir no E-mail</button>
+          </div>
+        </div>
+        <div class="outbody">${em.trim()}</div>
+      </div>`).join('');
+
+    // Exibe petição
+    const petBox = document.getElementById('peticao-body');
+    petBox.textContent = peticaoPart.replace(/^PETICAO:/i,'').trim() || texto;
+
+    document.getElementById('res-agenda').style.display = '';
+
+    historico.unshift({
+      tipo:'agenda', id:Date.now(),
+      processo: pericias.map(p=>p.proc).join(', '),
+      reclamante: pericias.map(p=>p.rec).join(', '),
+      reclamada: pericias[0]?.red || '',
+      data: new Date().toLocaleDateString('pt-BR'),
+      texto
+    });
+
+    document.getElementById('res-agenda').scrollIntoView({ behavior:'smooth' });
+  } catch(err) {
+    hideSW('sw-ag2');
+    alert('Erro ao gerar agenda: ' + err.message);
+  }
+}
+
+function abrirMailto(texto) {
+  // Extrai assunto e destinatários do texto do e-mail
+  const linhaAssunto = texto.match(/ASSUNTO:\s*(.+)/i);
+  const linhaEmails = texto.match(/Emails:\s*(.+)/i);
+  const assunto = linhaAssunto ? encodeURIComponent(linhaAssunto[1].trim()) : '';
+  const emails = linhaEmails ? linhaEmails[1].replace(/Rte:|Rda:|;/gi,' ').replace(/\s+/g,' ').trim() : '';
+  const corpo = encodeURIComponent(texto);
+  window.location.href = `mailto:${emails}?subject=${assunto}&body=${corpo}`;
+}
+
+// ═══════════════════════════════════════════
+// ESCLARECIMENTOS
+// ═══════════════════════════════════════════
+async function lerPDFEsclarec(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  showSW('sw-esc');
+  const fi = document.getElementById('fi-esc');
+  fi.style.display = 'none';
+
+  try {
+    let textoTotal = '';
+    for (const file of files) {
+      const b64 = await fileToB64(file);
+      const prompt = `Extraia o texto integral desta contestação/impugnação pericial. Identifique: (1) de qual parte é (reclamante, 1ª reclamada, 2ª reclamada), (2) o ID do documento se mencionado, (3) todos os quesitos/pontos contestados numerados. Responda em texto corrido bem organizado.`;
+      const txt = await chamarIAcomPDF(b64, prompt, 3000);
+      textoTotal += `\n\n--- ${file.name} ---\n${txt}`;
+    }
+
+    // Distribui nos campos
+    if (textoTotal.toLowerCase().includes('reclamante')) {
+      document.getElementById('e-cont-rec').value = textoTotal;
+    }
+    document.getElementById('e-cont-red1').value = textoTotal;
+
+    hideSW('sw-esc');
+    fi.style.display = 'block';
+    fi.textContent = `✓ ${files.length} arquivo(s) lido(s). Revise e gere os esclarecimentos.`;
+  } catch(err) {
+    hideSW('sw-esc');
+    fi.style.display = 'block';
+    fi.style.cssText = 'display:block;background:#fdf2f2;border:1px solid #f5c6c6;color:#8b2e2e;border-radius:3px;padding:9px 12px;font-size:12px;margin-top:8px;';
+    fi.textContent = 'Erro ao ler PDF: ' + err.message;
+  }
+}
+
+async function gerarEsclarec() {
+  const C = cfg();
+  const proc = v('e-proc'); const vara = v('e-vara');
+  const rec = v('e-rec'); const red = v('e-red');
+  if (!proc || !rec || !red) { alert('Preencha Processo, Reclamante e Reclamada.'); return; }
+
+  showSW('sw-esclar'); hideSB('sb-esclar');
+  document.getElementById('out-esclar').style.display = 'none';
+
+  const idRec = v('e-id-rec'); const contRec = v('e-cont-rec');
+  const idRed1 = v('e-id-red1'); const contRed1 = v('e-cont-red1');
+  const idRed2 = v('e-id-red2'); const contRed2 = v('e-cont-red2');
+  const concLaudo = v('e-conc-laudo');
+
+  const prompt = `Você é assistente do perito judicial ${C.nome} (${C.crea}).
+Elabore os ESCLARECIMENTOS PERICIAIS no formato exato do perito, para o seguinte processo:
+
+PROCESSO: ${proc} | VARA: ${vara}
+RECLAMANTE: ${rec} | RECLAMADA(S): ${red}
+CONCLUSÕES DO LAUDO ORIGINAL: ${concLaudo || 'conforme laudo pericial'}
+
+MANIFESTAÇÕES:
+${contRec ? `RECLAMANTE (${idRec||'ID não informado'}):\n${contRec}` : 'Reclamante não se manifestou ou concordou com o laudo.'}
+
+${contRed1 ? `1ª RECLAMADA (${idRed1||'ID não informado'}):\n${contRed1}` : ''}
+${contRed2 ? `2ª RECLAMADA (${idRed2||'ID não informado'}):\n${contRed2}` : ''}
+
+ESTRUTURA OBRIGATÓRIA DO DOCUMENTO:
+1. Cabeçalho: EXMO(A). DR(A). JUIZ(A) DA [VARA] + tabela processo/partes
+2. Abertura: "${C.nome}, perito nomeado nos autos da ação trabalhista em epígrafe, vem, com o devido respeito, apresentar os esclarecimentos solicitados, em estrito cumprimento à determinação judicial. Declara ter desempenhado integralmente as atribuições que lhe foram determinadas, mantendo na íntegra o Laudo Técnico Pericial anteriormente juntado aos autos. Todos os métodos e procedimentos adotados na elaboração do Laudo Técnico Pericial foram conduzidos em rigorosa observância às normas técnicas e regulamentadoras vigentes…"
+3. Para cada manifestação: seção "MANIFESTAÇÃO DO/DA [PARTE] (ID. XXXXXX)"
+   - Se não houver impugnação técnica: registre que a parte não apresentou impugnação de natureza técnica ou concordou com o laudo
+   - Se houver quesitos: "RESPOSTA AOS QUESITOS COMPLEMENTARES:" com cada quesito e resposta
+4. Respostas: diretas, técnicas, com referência ao item do laudo quando possível. Tom firme mas respeitoso.
+5. Seção "CONCLUSÃO": ratificação integral do laudo
+6. Encerramento: "Na oportunidade, este perito agradece a honrosa confiança deste Juízo e permanece à inteira disposição para quaisquer outros esclarecimentos que se fizerem necessários, bem como para futuras nomeações. Pede e espera deferimento."
+7. Data e assinatura: ${C.cid}, [data atual]. ${C.nome} | ${C.tit} | ${C.crea}
+8. Rodapé: ${C.tel} | ${C.mail}
+
+ESTILO: linguagem técnico-jurídica formal. Respostas firmes, concisas, sempre referenciando o item do laudo quando pertinente. Para questões já respondidas no laudo: "O enquadramento foi fundamentado [fundamento técnico], conforme detalhado no item X do Laudo Pericial." Para questões novas: resposta técnica direta com base nas normas.
+Gere o documento completo.`;
+
+  try {
+    const texto = await chamarIA(prompt, 6000);
+    textoAtual.esclar = texto;
+    hideSW('sw-esclar');
+    document.getElementById('out-esclar-body').textContent = texto;
+    document.getElementById('out-esclar').style.display = '';
+    historico.unshift({
+      tipo:'esclar', id:Date.now(),
+      processo: proc, reclamante: rec, reclamada: red.split(';')[0].trim(),
+      data: new Date().toLocaleDateString('pt-BR'), texto
+    });
+    document.getElementById('out-esclar').scrollIntoView({ behavior:'smooth' });
+  } catch(err) {
+    hideSW('sw-esclar');
+    showSB('sb-esclar','err','Erro: ' + err.message);
+  }
+}
+
+// ═══════════════════════════════════════════
+// HISTÓRICO
+// ═══════════════════════════════════════════
+function renderHist() {
+  const wrap = document.getElementById('hist-wrap');
+  if (!historico.length) {
+    wrap.innerHTML = '<div class="hempty"><div style="font-size:36px">📁</div><p style="margin-top:10px;">Nenhum documento gerado ainda nesta sessão.</p></div>';
+    return;
+  }
+  wrap.innerHTML = historico.map(h => {
+    const tagMap = { laudo:'⚖ Laudo', esclar:'📋 Esclarecimentos', agenda:'📅 Agendamento' };
+    const clsMap = { laudo:'i', esclar:'e', agenda:'a' };
+    const hasIns = h.conclusoes?.some(c => c?.includes('INSALUBRE'));
+    const hasPer = h.conclusoes?.some(c => c?.includes('PERIGOSO') && !c?.includes('NÃO'));
+    const laudoTag = h.tipo === 'laudo'
+      ? (hasPer ? '<span class="htag p">Perigoso</span>' : hasIns ? '<span class="htag i">Insalubre</span>' : '<span class="htag s">Não Insalubre</span>')
+      : '';
+    return `<div class="hcard">
+      <div class="hinfo">
+        <h3>${h.processo || '—'}</h3>
+        <p>${h.reclamante} ${h.reclamada ? '× ' + h.reclamada : ''} · ${h.data}</p>
+        ${h.agentes ? `<p style="font-size:10px;color:var(--mid);margin-top:2px;">${h.agentes}</p>` : ''}
+      </div>
+      <div class="hacts">
+        <span class="htag ${clsMap[h.tipo]}">${tagMap[h.tipo]}</span>
+        ${laudoTag}
+        <button class="btn btn-s" style="font-size:10px;padding:6px 10px;" onclick="verHist(${h.id})">Ver</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function verHist(id) {
+  const h = historico.find(x => x.id === id);
+  if (!h) return;
+  if (h.tipo === 'laudo') {
+    document.getElementById('out-laudo-body').textContent = h.texto;
+    irEt(4);
+    document.querySelectorAll('.tab').forEach((t,i) => { if(i===0) t.classList.add('active'); else t.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach((p,i) => { if(i===0) p.classList.add('active'); else p.classList.remove('active'); });
+  } else if (h.tipo === 'esclar') {
+    document.getElementById('out-esclar-body').textContent = h.texto;
+    document.getElementById('out-esclar').style.display = '';
+    document.querySelectorAll('.tab')[2].click();
+  } else if (h.tipo === 'agenda') {
+    document.getElementById('peticao-body').textContent = h.texto;
+    document.getElementById('res-agenda').style.display = '';
+    document.querySelectorAll('.tab')[1].click();
+  }
+}
+
+// ═══════════════════════════════════════════
+// DRAG & DROP GENÉRICO
+// ═══════════════════════════════════════════
+['dz1','dz-ag','dz-esc'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag'); });
+  el.addEventListener('dragleave', () => el.classList.remove('drag'));
+  el.addEventListener('drop', e => {
+    e.preventDefault(); el.classList.remove('drag');
+    const files = Array.from(e.dataTransfer.files).filter(f => f.type === 'application/pdf');
+    if (!files.length) { alert('Use arquivos PDF.'); return; }
+    if (id === 'dz1') { document.getElementById('pdf1').files = e.dataTransfer.files; lerPDF({ files: e.dataTransfer.files }, 'laudo'); }
+    else if (id === 'dz-ag') { lerPDFsAgenda({ files: e.dataTransfer.files }); }
+    else if (id === 'dz-esc') { lerPDFEsclarec({ files: e.dataTransfer.files }); }
+  });
+});
+</script>
+</body>
+</html>
